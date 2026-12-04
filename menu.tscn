@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://connkqirs5oro"]
+
+[ext_resource type="Script" uid="uid://b0wqolv2y3icg" path="res://menu.gd" id="1_ouk20"]
+[ext_resource type="FontFile" uid="uid://chf0tnen5jpev" path="res://PressStart2P-Regular.ttf" id="2_mae5d"]
+[ext_resource type="Script" uid="uid://chodjhkdpngm5" path="res://button.gd" id="3_mae5d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l48gv"]
+bg_color = Color(0.36182436, 1.8963516e-05, 0.29457566, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ytr4m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kk3ma"]
+bg_color = Color(0.326535, 1.5907213e-05, 0.26627943, 1)
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Menu" type="Control" unique_id=450452740]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ouk20")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=414806130]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.062359452, 1.347661e-06, 0.35956594, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=70255211]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -112.0
+offset_top = -116.5
+offset_right = 112.0
+offset_bottom = 116.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=668145758]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_mae5d")
+theme_override_font_sizes/font_size = 64
+text = "MeteorRain"
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=65348447]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_mae5d")
+theme_override_font_sizes/font_size = 17
+text = "Aluno: Izaac Ramos"
+
+[node name="Label3" type="Label" parent="VBoxContainer" unique_id=155628633]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_mae5d")
+theme_override_font_sizes/font_size = 17
+text = "SAEP-JOG-1MFHQ5"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=181447476]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1916236020]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_mae5d")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_l48gv")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ytr4m")
+text = "NORMAL"
+
+[node name="Button2" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=100584930]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_mae5d")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_l48gv")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ytr4m")
+text = "RÁPIDO"
+
+[node name="Button" type="Button" parent="." unique_id=1763562932]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 389.5
+offset_right = 896.0
+offset_bottom = 440.5
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("2_mae5d")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_kk3ma")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ytr4m")
+text = "JOGAR"
+script = ExtResource("3_mae5d")
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
