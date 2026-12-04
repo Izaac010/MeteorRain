@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://b1e8exf3m45uv"]
+
+[ext_resource type="Script" uid="uid://dexakhk1l6re" path="res://jogador.gd" id="1_kxg5b"]
+[ext_resource type="Script" uid="uid://b6hbrckwy1ksd" path="res://jogo.gd" id="1_yq54j"]
+[ext_resource type="FontFile" uid="uid://chf0tnen5jpev" path="res://PressStart2P-Regular.ttf" id="3_1ap6j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mlf27"]
+size = Vector2(40, 40)
+
+[node name="Jogo" type="Node2D" unique_id=1189010192]
+script = ExtResource("1_yq54j")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1913080894]
+offset_right = 1158.0
+offset_bottom = 661.0
+color = Color(0, 0, 0, 1)
+
+[node name="Jogador" type="CharacterBody2D" parent="." unique_id=1877656359]
+position = Vector2(576, 580)
+script = ExtResource("1_kxg5b")
+
+[node name="ColorRect" type="ColorRect" parent="Jogador" unique_id=603476229]
+custom_minimum_size = Vector2(40, 40)
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Jogador" unique_id=2065331706]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_mlf27")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=102735508]
+
+[node name="PontosLabel" type="Label" parent="HUD" unique_id=151657701]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -144.0
+offset_bottom = 23.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("3_1ap6j")
+text = "Pontos: 0"
+
+[node name="VidasLabel" type="Label" parent="HUD" unique_id=2096352892]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("3_1ap6j")
+text = "Vidas: 3"
+
+[node name="TimerMeteoro" type="Timer" parent="." unique_id=531642740]
+wait_time = 1.2
+autostart = true
+
+[node name="TimerCapsula" type="Timer" parent="." unique_id=244813606]
+wait_time = 2.5
+autostart = true
+
+[connection signal="timeout" from="TimerMeteoro" to="." method="_on_timer_meteoro_timeout"]
+[connection signal="timeout" from="TimerCapsula" to="." method="_on_timer_capsula_timeout"]
