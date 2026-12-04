@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bai8xmrx2yi51"]
+
+[ext_resource type="Script" uid="uid://waa3jiuu0a45" path="res://meteoro.gd" id="1_gbvx5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mlf27"]
+size = Vector2(30, 30)
+
+[node name="Meteoro" type="Area2D" unique_id=1500960365]
+script = ExtResource("1_gbvx5")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=326803091]
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 15.0
+offset_bottom = 15.0
+color = Color(0.6039216, 0, 0.101960786, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1212517284]
+shape = SubResource("RectangleShape2D_mlf27")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
